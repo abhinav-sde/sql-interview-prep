@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="SQL Interview Questions &amp; Query Laboratory" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>SQL Interview Questions &amp; Query Laboratory — SQL Query Lab</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">SQL Query Lab</span>
+          <span class="brand-tagline">CRUD · Joins · Windows</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/advanced-sql/index.html" title="Advanced SQL">T1</a></li><li><a class="nav-link" href="../../tracks/basic-sql/index.html" title="Basic SQL">T2</a></li><li><a class="nav-link" href="../../tracks/intermediate-sql/index.html" title="Intermediate SQL">T3</a></li><li><a class="nav-link active" href="../../tracks/overview/index.html" title="Overview">T4</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/advanced-sql/index.html">Advanced SQL</a></li><li><a class="mobile-nav-link" href="../../tracks/basic-sql/index.html">Basic SQL</a></li><li><a class="mobile-nav-link" href="../../tracks/intermediate-sql/index.html">Intermediate SQL</a></li><li><a class="mobile-nav-link active" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/overview/index.html">Overview</a> / <span>SQL Interview Questions &amp; Query Laboratory</span></p>
+        <article class="prose"><h1 id="sql-interview-questions-query-laboratory">SQL Interview Questions &amp; Query Laboratory</h1>
+<p>Welcome to the SQL Interview Questions repository. This guide covers query writing from basic CRUD through joins, window functions, and performance tuning.</p>
+<p>Detailed tracks:</p>
+<ul>
+<li><a href="./Basic%20SQL/README.md">Basic SQL</a></li>
+<li><a href="./Intermediate%20SQL/README.md">Intermediate SQL</a></li>
+<li><a href="./Advanced%20SQL/README.md">Advanced SQL</a></li>
+</ul>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h3 id="1-query-foundations">1. Query Foundations</h3>
+<ul>
+<li>1.1 <a href="#11-what-is-sql">What is SQL?</a></li>
+<li>1.2 <a href="#12-what-is-the-difference-between-ddl-dml-dcl-and-tcl">What is the difference between DDL, DML, DCL, and TCL?</a></li>
+<li>1.3 <a href="#13-what-is-the-logical-order-of-a-select">What is the logical order of a SELECT?</a></li>
+<li>1.4 <a href="#14-where-vs-having">WHERE vs HAVING</a></li>
+</ul>
+<h3 id="2-joins-set-operations">2. Joins &amp; Set Operations</h3>
+<ul>
+<li>2.1 <a href="#21-what-are-the-main-join-types">What are the main join types?</a></li>
+<li>2.2 <a href="#22-inner-join-vs-left-join">INNER JOIN vs LEFT JOIN</a></li>
+<li>2.3 <a href="#23-union-vs-union-all">UNION vs UNION ALL</a></li>
+<li>2.4 <a href="#24-in-vs-exists">IN vs EXISTS</a></li>
+</ul>
+<h3 id="3-intermediate-objects">3. Intermediate Objects</h3>
+<ul>
+<li>3.1 <a href="#31-what-is-a-view">What is a view?</a></li>
+<li>3.2 <a href="#32-stored-procedure-vs-function">Stored procedure vs function</a></li>
+<li>3.3 <a href="#33-what-is-a-cte">What is a CTE?</a></li>
+<li>3.4 <a href="#34-temp-table-vs-table-variable">Temp table vs table variable</a></li>
+</ul>
+<h3 id="4-advanced-querying">4. Advanced Querying</h3>
+<ul>
+<li>4.1 <a href="#41-what-are-window-functions">What are window functions?</a></li>
+<li>4.2 <a href="#42-row_number-vs-rank-vs-dense_rank">ROW_NUMBER vs RANK vs DENSE_RANK</a></li>
+<li>4.3 <a href="#43-what-is-a-recursive-cte">What is a recursive CTE?</a></li>
+<li>4.4 <a href="#44-what-are-gaps-and-islands">What are gaps and islands?</a></li>
+</ul>
+<h3 id="5-performance">5. Performance</h3>
+<ul>
+<li>5.1 <a href="#51-how-do-you-read-an-execution-plan">How do you read an execution plan?</a></li>
+<li>5.2 <a href="#52-what-makes-a-query-sargable">What makes a query SARGable?</a></li>
+<li>5.3 <a href="#53-clustered-vs-non-clustered-index-in-query-design">Clustered vs non-clustered index in query design</a></li>
+<li>5.4 <a href="#54-how-do-you-prevent-sql-injection">How do you prevent SQL injection?</a></li>
+</ul>
+<hr />
+<h2 id="1-query-foundations">1. Query Foundations</h2>
+<h3 id="1-1-what-is-sql">1.1 What is SQL?</h3>
+<ul>
+<li>Structured Query Language for defining, querying, and changing relational data.</li>
+<li>Declarative: you describe the result, and the optimizer chooses the plan.</li>
+</ul>
+<h3 id="1-2-what-is-the-difference-between-ddl-dml-dcl-and-tcl">1.2 What is the difference between DDL, DML, DCL, and TCL?</h3>
+<ul>
+<li><strong>DDL</strong>: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>.</li>
+<li><strong>DML</strong>: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>MERGE</code>.</li>
+<li><strong>DCL</strong>: <code>GRANT</code>, <code>REVOKE</code>.</li>
+<li><strong>TCL</strong>: <code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code>.</li>
+</ul>
+<h3 id="1-3-what-is-the-logical-order-of-a-select">1.3 What is the logical order of a SELECT?</h3>
+<ul>
+<li><code>FROM</code> / <code>JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>DISTINCT</code> → <code>ORDER BY</code> → <code>OFFSET/FETCH</code>.</li>
+<li>This is why a <code>SELECT</code> alias is usually unavailable in <code>WHERE</code>.</li>
+</ul>
+<h3 id="1-4-where-vs-having">1.4 WHERE vs HAVING</h3>
+<ul>
+<li><code>WHERE</code> filters rows before grouping.</li>
+<li><code>HAVING</code> filters groups after aggregation.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="2-joins-set-operations">2. Joins &amp; Set Operations</h2>
+<h3 id="2-1-what-are-the-main-join-types">2.1 What are the main join types?</h3>
+<ul>
+<li><strong>INNER</strong>: matching rows only.</li>
+<li><strong>LEFT</strong>: all left rows plus matches.</li>
+<li><strong>RIGHT</strong>: all right rows plus matches.</li>
+<li><strong>FULL</strong>: all rows from both sides.</li>
+<li><strong>CROSS</strong>: cartesian product.</li>
+<li><strong>SELF</strong>: a table joined to itself.</li>
+</ul>
+<h3 id="2-2-inner-join-vs-left-join">2.2 INNER JOIN vs LEFT JOIN</h3>
+<ul>
+<li>Inner join drops unmatched rows.</li>
+<li>Left join keeps unmatched left rows and fills right columns with <code>NULL</code>.</li>
+<li>Filter right-table columns in <code>ON</code> when you need to preserve unmatched left rows.</li>
+</ul>
+<h3 id="2-3-union-vs-union-all">2.3 UNION vs UNION ALL</h3>
+<ul>
+<li><code>UNION</code> removes duplicates and sorts/hashes.</li>
+<li><code>UNION ALL</code> keeps duplicates and is cheaper when duplicates are acceptable.</li>
+</ul>
+<h3 id="2-4-in-vs-exists">2.4 IN vs EXISTS</h3>
+<ul>
+<li><code>EXISTS</code> stops at the first match and handles correlated checks well.</li>
+<li><code>NOT IN</code> fails when the subquery returns <code>NULL</code>. Prefer <code>NOT EXISTS</code> for anti-joins.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="3-intermediate-objects">3. Intermediate Objects</h2>
+<h3 id="3-1-what-is-a-view">3.1 What is a view?</h3>
+<ul>
+<li>A saved query treated as a virtual table.</li>
+<li>Useful for security, reuse, and stable contracts. Indexed/materialized views store results.</li>
+</ul>
+<h3 id="3-2-stored-procedure-vs-function">3.2 Stored procedure vs function</h3>
+<ul>
+<li><strong>Procedure</strong>: can have side effects, multiple result sets, and transaction control.</li>
+<li><strong>Function</strong>: returns a value and is meant to be used inside expressions. Scalar UDFs can hurt performance if they run per row.</li>
+</ul>
+<h3 id="3-3-what-is-a-cte">3.3 What is a CTE?</h3>
+<ul>
+<li>A named result set defined with <code>WITH</code> and used by the following statement.</li>
+<li>Improves readability and enables recursion. It is not automatically materialized.</li>
+</ul>
+<h3 id="3-4-temp-table-vs-table-variable">3.4 Temp table vs table variable</h3>
+<ul>
+<li><strong>Temp table</strong> (<code>#t</code>): statistics, indexes, visible in plans, better for larger sets.</li>
+<li><strong>Table variable</strong> (<code>@t</code>): lighter for small sets, historically weaker cardinality estimates.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="4-advanced-querying">4. Advanced Querying</h2>
+<h3 id="4-1-what-are-window-functions">4.1 What are window functions?</h3>
+<ul>
+<li>Compute values across a related set of rows without collapsing them.</li>
+<li>Syntax: <code>FUNC(...) OVER (PARTITION BY ... ORDER BY ... ROWS/RANGE ...)</code>.</li>
+</ul>
+<h3 id="4-2-row-number-vs-rank-vs-dense-rank">4.2 ROW_NUMBER vs RANK vs DENSE_RANK</h3>
+<ul>
+<li><strong>ROW_NUMBER</strong>: unique sequence, ties get arbitrary order.</li>
+<li><strong>RANK</strong>: ties share a rank, next rank skips.</li>
+<li><strong>DENSE_RANK</strong>: ties share a rank, next rank does not skip.</li>
+</ul>
+<h3 id="4-3-what-is-a-recursive-cte">4.3 What is a recursive CTE?</h3>
+<ul>
+<li>A CTE that references itself to walk hierarchies or graphs.</li>
+<li>Needs an anchor member, a recursive member, and a termination condition. Guard against cycles.</li>
+</ul>
+<h3 id="4-4-what-are-gaps-and-islands">4.4 What are gaps and islands?</h3>
+<ul>
+<li>Islands are contiguous groups of sequential values. Gaps are missing ranges.</li>
+<li>Typical pattern: <code>id - ROW_NUMBER()</code> stays constant inside an island.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="5-performance">5. Performance</h2>
+<h3 id="5-1-how-do-you-read-an-execution-plan">5.1 How do you read an execution plan?</h3>
+<ul>
+<li>Look for scans vs seeks, key lookups, expensive sorts/hashes, and estimated vs actual rows.</li>
+<li>Large cardinality mismatches usually mean stale statistics or non-SARGable predicates.</li>
+</ul>
+<h3 id="5-2-what-makes-a-query-sargable">5.2 What makes a query SARGable?</h3>
+<ul>
+<li>Predicates that let the engine seek an index: direct comparisons on bare columns.</li>
+<li>Functions on columns, leading wildcards (<code>LIKE '%abc'</code>), and implicit conversions often force scans.</li>
+</ul>
+<h3 id="5-3-clustered-vs-non-clustered-index-in-query-design">5.3 Clustered vs non-clustered index in query design</h3>
+<ul>
+<li>Clustered index defines row order and covers the table.</li>
+<li>Non-clustered index helps selective filters. Add included columns to avoid lookups.</li>
+</ul>
+<h3 id="5-4-how-do-you-prevent-sql-injection">5.4 How do you prevent SQL injection?</h3>
+<ul>
+<li>Use parameterized queries or <code>sp_executesql</code>.</li>
+<li>Never concatenate untrusted input into dynamic SQL.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<p>Personal Project by Abhinav Jha</p></article>
+        <div class="pager">
+          <a href="../intermediate-sql-readme/index.html">← Intermediate SQL — Advanced Queries and Objects</a>
+          <span></span>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>SQL Query Lab is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Advanced SQL — Optimization, Analytics, and Administration","track":"Advanced SQL","text":"# Advanced SQL — Optimization, Analytics, and Administration This section covers deep-dive SQL topics including Window Functions, Query Optimization, Execution Plans, Dynamic SQL, ","url":"../advanced-sql-readme/index.html"},{"title":"Basic SQL — CRUD and Core Queries","track":"Basic SQL","text":"# Basic SQL — CRUD and Core Queries This section covers foundational SQL concepts including Data Definition Language (DDL), Data Manipulation Language (DML), basic filtering, sorti","url":"../basic-sql-readme/index.html"},{"title":"Intermediate SQL — Advanced Queries and Objects","track":"Intermediate SQL","text":"# Intermediate SQL — Advanced Queries and Objects This section covers more advanced SQL concepts including various types of Joins, Set Operations, Subqueries, Views, Stored Procedu","url":"../intermediate-sql-readme/index.html"},{"title":"SQL Interview Questions & Query Laboratory","track":"Overview","text":"# SQL Interview Questions & Query Laboratory Welcome to the SQL Interview Questions repository. This guide covers query writing from basic CRUD through joins, window functions, and","url":"./index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

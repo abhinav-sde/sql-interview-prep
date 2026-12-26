@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Advanced SQL — Optimization, Analytics, and Administration" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Advanced SQL — Optimization, Analytics, and Administration — SQL Query Lab</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">SQL Query Lab</span>
+          <span class="brand-tagline">CRUD · Joins · Windows</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link active" href="../../tracks/advanced-sql/index.html" title="Advanced SQL">T1</a></li><li><a class="nav-link" href="../../tracks/basic-sql/index.html" title="Basic SQL">T2</a></li><li><a class="nav-link" href="../../tracks/intermediate-sql/index.html" title="Intermediate SQL">T3</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T4</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link active" href="../../tracks/advanced-sql/index.html">Advanced SQL</a></li><li><a class="mobile-nav-link" href="../../tracks/basic-sql/index.html">Basic SQL</a></li><li><a class="mobile-nav-link" href="../../tracks/intermediate-sql/index.html">Intermediate SQL</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/advanced-sql/index.html">Advanced SQL</a> / <span>Advanced SQL — Optimization, Analytics, and Administration</span></p>
+        <article class="prose"><h1 id="advanced-sql-optimization-analytics-and-administration">Advanced SQL — Optimization, Analytics, and Administration</h1>
+<p>This section covers deep-dive SQL topics including Window Functions, Query Optimization, Execution Plans, Dynamic SQL, Advanced Data Types, and Database Administration.</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#json--xml-support">JSON &amp; XML Support</a></li>
+<li><a href="#window-functions-analytic">Window Functions (Analytic)</a></li>
+</ol>
+<ul>
+<li><a href="#syntax-building-blocks">Syntax building blocks</a></li>
+<li><a href="#rows-vs-range--common-interview-question">ROWS vs RANGE — common interview question</a></li>
+<li><a href="#ranking-functions">Ranking, Offset, and Aggregate functions</a></li>
+<li><a href="#gaps-and-islands">Gaps and islands</a></li>
+</ul>
+<ol>
+<li><a href="#common-table-expressions-cte--hierarchyid">Common Table Expressions (CTE) &amp; HierarchyID</a></li>
+</ol>
+<ul>
+<li><a href="#recursive-cte--hierarchies-and-graphs">Recursive CTEs &amp; Cycle Detection</a></li>
+<li><a href="#hierarchyid-data-type">HierarchyID data type</a></li>
+</ul>
+<ol>
+<li><a href="#dynamic-sql">Dynamic SQL</a></li>
+</ol>
+<ul>
+<li><a href="#exec-vs-sp_executesql--parameter-sniffing">EXEC vs sp_executesql &amp; Parameter Sniffing</a></li>
+<li><a href="#building-optional-predicates-safely">Optional predicates and safety</a></li>
+</ul>
+<ol>
+<li><a href="#performance--optimization">Performance &amp; Optimization</a></li>
+</ol>
+<ul>
+<li><a href="#execution-plans--actual-vs-estimated">Execution plans</a></li>
+<li><a href="#sargability--good-vs-bad-queries">SARGability — Good vs Bad queries</a></li>
+<li><a href="#deadlocks--handling--detection">Deadlocks — Handling &amp; Detection</a></li>
+<li><a href="#statistics--column-and-index-stats">Statistics &amp; Partitioning</a></li>
+<li><a href="#index-maintenance--rebuild-vs-reorganize">Index Maintenance — Rebuild vs Reorganize</a></li>
+<li><a href="#query-store-sql-server">Query Store</a></li>
+</ul>
+<ol>
+<li><a href="#advanced-joins--set-patterns">Advanced Joins &amp; Set Patterns</a></li>
+<li><a href="#advanced-data-types--security">Advanced Data Types &amp; Security</a></li>
+</ol>
+<ul>
+<li><a href="#spatial-types--geometrygeography">Spatial, Arrays, JSONB</a></li>
+<li><a href="#advanced-security-ddm-always-encrypted">Advanced Security (DDM, Always Encrypted)</a></li>
+</ul>
+<ol>
+<li><a href="#administration-importexport-backup-monitoring">Administration: Import/Export, Backup, Monitoring</a></li>
+</ol>
+<hr />
+<h2 id="json-xml-support">JSON &amp; XML Support</h2>
+<h3 id="parsing-with-json-value-json-query-openjson">Parsing with JSON_VALUE / JSON_QUERY / OPENJSON</h3>
+<p><strong>Query (JSON):</strong></p>
+<pre><code>DECLARE @json NVARCHAR(MAX) = N'{&quot;id&quot;: 1, &quot;metadata&quot;: {&quot;source&quot;: &quot;web&quot;}}';
+SELECT JSON_VALUE(@json, '$.metadata.source') AS Source;
+
+-- OPENJSON to table
+SELECT * FROM OPENJSON(@json) WITH (id INT '$.id', source NVARCHAR(50) '$.metadata.source');</code></pre>
+<h3 id="generating-with-for-json-for-xml">Generating with FOR JSON &amp; FOR XML</h3>
+<p>Convert query results into structured documents.</p>
+<p><strong>Query (JSON):</strong></p>
+<pre><code>SELECT TOP 5 CustomerID, CustomerName
+FROM dbo.Customers
+FOR JSON PATH, ROOT('Customers');</code></pre>
+<p><strong>Query (XML nodes()):</strong></p>
+<pre><code>SELECT x.n.value('@id','int') AS Id, x.n.value('name[1]','nvarchar(100)') AS Name
+FROM dbo.XmlData CROSS APPLY XmlCol.nodes('/items/item') AS x(n);</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="window-functions-analytic">Window Functions (Analytic)</h2>
+<h3 id="what-are-window-functions">What are window functions</h3>
+<p>Compute values across a set of rows related to the current row without collapsing rows (unlike <code>GROUP BY</code>). </p>
+<p><strong>Use cases:</strong> Rankings, running totals, moving averages, gaps-and-islands, percentiles, de-duplication.</p>
+<h3 id="syntax-building-blocks-over-partition-by-order-by-frame">Syntax building blocks — OVER(), PARTITION BY, ORDER BY, FRAME</h3>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>&lt;func&gt;() OVER (
+  PARTITION BY &lt;partition_cols&gt;
+  ORDER BY &lt;order_cols&gt;
+  ROWS BETWEEN &lt;frame_start&gt; AND &lt;frame_end&gt;
+) AS alias</code></pre>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Frame (<code>ROWS</code> or <code>RANGE</code>) narrows which ordered rows contribute to the function.</li>
+</ul>
+<h3 id="rows-vs-range-common-interview-question">ROWS vs RANGE — common interview question</h3>
+<ul>
+<li><strong>ROWS:</strong> Operates on physical row offsets from the current row. Predictable performance.</li>
+<li><strong>RANGE:</strong> Operates on logically identical values based on the <code>ORDER BY</code> column. </li>
+<li><strong>Performance:</strong> <code>ROWS</code> is generally faster. <code>RANGE</code> with <code>UNBOUNDED PRECEDING</code> is the default but can be slower if there are many duplicate values in the ordering column.</li>
+</ul>
+<p><strong>Query Example:</strong></p>
+<pre><code>-- Running total using ROWS (Faster)
+SUM(Amount) OVER (ORDER BY OrderDate ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+
+-- Running total using RANGE (Default, potential speed trap)
+SUM(Amount) OVER (ORDER BY OrderDate RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)</code></pre>
+<h3 id="ranking-functions-row-number-rank-dense-rank-ntile">Ranking functions — ROW_NUMBER, RANK, DENSE_RANK, NTILE</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT o.CustomerID, o.OrderID, o.TotalAmount,
+       ROW_NUMBER()  OVER (PARTITION BY o.CustomerID ORDER BY o.TotalAmount DESC) AS rn,
+       RANK()        OVER (PARTITION BY o.CustomerID ORDER BY o.TotalAmount DESC) AS rnk,
+       DENSE_RANK()  OVER (PARTITION BY o.CustomerID ORDER BY o.TotalAmount DESC) AS drnk,
+       NTILE(4)      OVER (PARTITION BY o.CustomerID ORDER BY o.TotalAmount DESC) AS quartile
+FROM dbo.Orders o;</code></pre>
+<p><strong>Note:</strong> Use <code>ROW_NUMBER</code> for de-duplication (<code>rn=1</code>). <code>RANK</code> has gaps on ties; <code>DENSE_RANK</code> does not.</p>
+<h3 id="offset-functions-lag-lead-first-value-last-value-nth-value">Offset functions — LAG, LEAD, FIRST_VALUE, LAST_VALUE, NTH_VALUE</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT o.CustomerID, o.OrderDate, o.TotalAmount,
+       LAG(o.TotalAmount, 1, 0)  OVER (PARTITION BY o.CustomerID ORDER BY o.OrderDate) AS prev_amount,
+       LEAD(o.TotalAmount, 1, 0) OVER (PARTITION BY o.CustomerID ORDER BY o.OrderDate) AS next_amount,
+       FIRST_VALUE(o.TotalAmount) OVER (PARTITION BY o.CustomerID ORDER BY o.OrderDate
+           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS first_amt_to_date,
+       LAST_VALUE(o.TotalAmount)  OVER (PARTITION BY o.CustomerID ORDER BY o.OrderDate
+           ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS last_amt_in_partition
+FROM dbo.Orders o;</code></pre>
+<p><strong>Note:</strong> <code>LAST_VALUE</code> requires a frame that reaches the end (<code>UNBOUNDED FOLLOWING</code>) or it returns the current row’s value.</p>
+<h3 id="windowed-aggregates-sum-avg-min-max-count-with-over">Windowed aggregates — SUM, AVG, MIN, MAX, COUNT with OVER()</h3>
+<p><strong>Query (running totals, moving average):</strong></p>
+<pre><code>-- Running total per customer by order date
+SELECT o.CustomerID, o.OrderDate, o.TotalAmount,
+       SUM(o.TotalAmount) OVER (
+         PARTITION BY o.CustomerID
+         ORDER BY o.OrderDate
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS running_total,
+       AVG(o.TotalAmount) OVER (
+         PARTITION BY o.CustomerID
+         ORDER BY o.OrderDate
+         ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+       ) AS moving_avg_3
+FROM dbo.Orders o;</code></pre>
+<h3 id="percentiles-and-distributions-percent-rank-cume-dist">Percentiles and distributions — PERCENT_RANK, CUME_DIST</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT ProductID, Price,
+       PERCENT_RANK() OVER (ORDER BY Price) AS pct_rank,
+       CUME_DIST()    OVER (ORDER BY Price) AS cume_dist
+FROM dbo.Products;</code></pre>
+<h3 id="conditional-windowed-counts-de-duplication-pattern">Conditional windowed counts — de-duplication pattern</h3>
+<p><strong>Query:</strong></p>
+<pre><code>WITH Ranked AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY Email ORDER BY CreatedAt DESC) AS rn
+  FROM dbo.Users
+)
+DELETE FROM Ranked WHERE rn &gt; 1;</code></pre>
+<h3 id="gaps-and-islands-identifying-streaks">Gaps and islands — identifying streaks</h3>
+<p><strong>Query (consecutive days with activity per user):</strong></p>
+<pre><code>WITH X AS (
+  SELECT u.UserID, a.ActivityDate,
+         DATEADD(day,
+           -ROW_NUMBER() OVER (PARTITION BY u.UserID ORDER BY a.ActivityDate),
+           a.ActivityDate) AS grp
+  FROM dbo.UserActivity a
+  JOIN dbo.Users u ON u.UserID = a.UserID
+)
+SELECT UserID,
+       MIN(ActivityDate) AS start_date,
+       MAX(ActivityDate) AS end_date,
+       COUNT(*) AS days_in_streak
+FROM X
+GROUP BY UserID, grp
+ORDER BY UserID, start_date;</code></pre>
+<h3 id="performance-and-indexes-for-windows">Performance and indexes for windows</h3>
+<ul>
+<li><code>ORDER BY</code> columns should be indexed to support window sorts.</li>
+<li>Add <code>PARTITION BY</code> columns to leading index positions when possible.</li>
+<li>Beware large frames with expensive sorts.</li>
+</ul>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="common-table-expressions-cte-hierarchyid">Common Table Expressions (CTE) &amp; HierarchyID</h2>
+<h3 id="what-is-a-cte-and-when-to-use-it">What is a CTE and when to use it</h3>
+<p>A named result set defined just before a statement, scoped to that statement. Improves readability and enables recursion.</p>
+<h3 id="basic-cte-syntax-with-clause">Basic CTE syntax — WITH clause</h3>
+<p><strong>Query:</strong></p>
+<pre><code>WITH filtered_orders AS (
+  SELECT * FROM dbo.Orders WHERE OrderDate &gt;= DATEADD(day, -30, SYSUTCDATETIME())
+)
+SELECT CustomerID, COUNT(*) AS cnt
+FROM filtered_orders
+GROUP BY CustomerID
+ORDER BY cnt DESC;</code></pre>
+<h3 id="multiple-ctes-sequential-definitions">Multiple CTEs — sequential definitions</h3>
+<p><strong>Query:</strong></p>
+<pre><code>WITH recent AS (
+  SELECT * FROM dbo.Orders WHERE OrderDate &gt;= DATEADD(day,-90,SYSUTCDATETIME())
+), big AS (
+  SELECT * FROM recent WHERE TotalAmount &gt;= 1000
+), by_customer AS (
+  SELECT CustomerID, COUNT(*) AS cnt, SUM(TotalAmount) AS revenue
+  FROM big GROUP BY CustomerID
+)
+SELECT * FROM by_customer ORDER BY revenue DESC;</code></pre>
+<h3 id="recursive-cte-hierarchies-and-graphs">Recursive CTE — hierarchies and graphs</h3>
+<p><strong>Query (employee hierarchy, SQL Server):</strong></p>
+<pre><code>WITH EmpTree AS (
+  -- Anchor: top-level managers
+  SELECT e.EmployeeID, e.ManagerID, e.EmployeeName, 0 AS lvl, CAST(e.EmployeeName AS NVARCHAR(4000)) AS path
+  FROM dbo.Employees e
+  WHERE e.ManagerID IS NULL
+  UNION ALL
+  -- Recursive: attach direct reports
+  SELECT c.EmployeeID, c.ManagerID, c.EmployeeName, p.lvl + 1,
+             CAST(p.path + N' &gt; ' + c.EmployeeName AS NVARCHAR(4000))
+  FROM dbo.Employees c
+  JOIN EmpTree p ON p.EmployeeID = c.ManagerID
+)
+SELECT * FROM EmpTree ORDER BY path OPTION (MAXRECURSION 100);</code></pre>
+<h3 id="cycle-detection-preventing-infinite-loops">Cycle detection — preventing infinite loops</h3>
+<p><strong>Query (PostgreSQL idiom):</strong></p>
+<pre><code>WITH RECURSIVE GraphCTE AS (
+  SELECT from_id, to_id, ARRAY[from_id] AS visited
+  FROM edges
+  UNION ALL
+  SELECT g.from_id, e.to_id, visited || e.to_id
+  FROM GraphCTE g
+  JOIN edges e ON e.from_id = g.to_id
+  WHERE NOT (e.to_id = ANY(visited))
+)
+SELECT * FROM GraphCTE;</code></pre>
+<h3 id="hierarchyid-data-type">HierarchyID data type</h3>
+<p>Used to store and query hierarchical data efficiently within a single column.</p>
+<p><strong>Query Example:</strong></p>
+<pre><code>CREATE TABLE OrgChart (
+    Node HIERARCHYID PRIMARY KEY,
+    EmployeeName NVARCHAR(100)
+);
+
+-- Insert top level
+INSERT INTO OrgChart (Node, EmployeeName) VALUES ('/', 'CEO');
+-- Insert report to CEO
+DECLARE @CEO HIERARCHYID = (SELECT Node FROM OrgChart WHERE EmployeeName = 'CEO');
+INSERT INTO OrgChart (Node, EmployeeName) VALUES (@CEO.GetDescendant(NULL, NULL), 'VP');</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="dynamic-sql">Dynamic SQL</h2>
+<h3 id="what-and-why">What and why</h3>
+<p>Constructing SQL strings at runtime to handle variable filters or dynamic object names. <strong>Always parameterize user input</strong> to prevent SQL injection.</p>
+<h3 id="exec-vs-sp-executesql-parameter-sniffing">EXEC vs sp_executesql — Parameter Sniffing</h3>
+<p><code>sp_executesql</code> is superior as it supports parameterization, improving security and plan reuse. </p>
+<p><strong>Parameter Sniffing:</strong> Occurs when the SQL optimizer creates an execution plan based on the specific parameter values passed during the first compilation. This plan might be inefficient for other values.</p>
+<p><strong>Fixing it:</strong></p>
+<ul>
+<li>Use <code>OPTION (RECOMPILE)</code> for highly skewed data.</li>
+<li>Use <code>OPTIMIZE FOR (@Param = Value)</code> or <code>OPTIMIZE FOR UNKNOWN</code>.</li>
+<li>Local variables (can sometimes hide the value from the optimizer).</li>
+</ul>
+<p><strong>Query:</strong></p>
+<pre><code>DECLARE @sql NVARCHAR(MAX) = N'SELECT * FROM Orders WHERE ClientID = @id';
+EXEC sp_executesql @sql, N'@id INT', @id = 101 OPTION (RECOMPILE);</code></pre>
+<h3 id="building-optional-predicates-safely">Building optional predicates safely</h3>
+<p><strong>Query:</strong></p>
+<pre><code>DECLARE @sql NVARCHAR(MAX) = N'SELECT * FROM dbo.Users WHERE 1=1';
+IF @IsActive IS NOT NULL SET @sql += N' AND IsActive = @IsActive';
+IF @EmailDomain IS NOT NULL SET @sql += N' AND Email LIKE ''%'' + @EmailDomain';
+EXEC sp_executesql @sql, N'@IsActive BIT, @EmailDomain NVARCHAR(100)', @IsActive, @EmailDomain;</code></pre>
+<h3 id="dynamic-pivot-and-dynamic-order-by">Dynamic PIVOT and dynamic ORDER BY</h3>
+<p><strong>Query:</strong></p>
+<pre><code>DECLARE @cols NVARCHAR(MAX) = (
+  SELECT STRING_AGG(QUOTENAME([Month]), ',')
+  FROM (SELECT DISTINCT DATENAME(month, OrderDate) AS [Month] FROM dbo.Sales) d
+);
+DECLARE @sql NVARCHAR(MAX) = N'
+SELECT ProductName, ' + @cols + N'
+FROM (
+  SELECT ProductName, DATENAME(month, OrderDate) AS [Month], Quantity
+  FROM dbo.Sales
+) s
+PIVOT (SUM(Quantity) FOR [Month] IN (' + @cols + N')) p';
+EXEC sp_executesql @sql;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="performance-optimization">Performance &amp; Optimization</h2>
+<h3 id="execution-plans-actual-vs-estimated">Execution plans — actual vs estimated</h3>
+<p>Actual plans include runtime metrics; estimated plans use statistics to predict cardinalities.</p>
+<p><strong>Commands (SQL Server):</strong></p>
+<pre><code>-- Estimated plan
+SET SHOWPLAN_XML ON;
+-- Actual plan
+SET STATISTICS XML ON;</code></pre>
+<h3 id="sargability-good-vs-bad-queries">SARGability — Good vs Bad queries</h3>
+<p>SARGable (Search ARGumentable) queries allow the optimizer to use index seeks instead of full scans.</p>
+<ul>
+<li><strong>Bad (Non-SARGable):</strong> <code>WHERE YEAR(OrderDate) = 2024</code> (Wrapped in function)</li>
+<li><strong>Good (SARGable):</strong> <code>WHERE OrderDate &gt;= '2024-01-01' AND OrderDate &lt; '2025-01-01'</code></li>
+</ul>
+<ul>
+<li><strong>Bad:</strong> <code>WHERE Name LIKE '%Smith'</code> (Leading wildcard)</li>
+<li><strong>Good:</strong> <code>WHERE Name LIKE 'Smith%'</code></li>
+</ul>
+<h3 id="deadlocks-handling-detection">Deadlocks — Handling &amp; Detection</h3>
+<p>A deadlock occurs when two processes hold locks that the other needs, creating a cycle.</p>
+<ul>
+<li><strong>Detection:</strong> SQL Server automatically detects deadlocks and kills one &quot;victim&quot; based on deadlock priority.</li>
+<li><strong>Monitoring:</strong> Use <strong>Extended Events (<code>xml_deadlock_report</code>)</strong> or Profiler.</li>
+<li><strong>Resolution:</strong></li>
+<li>Access objects in the same order across all transactions.</li>
+<li>Keep transactions short.</li>
+<li>Use lower isolation levels (e.g., Read Committed Snapshot) if appropriate.</li>
+<li>Implement retry logic in application code.</li>
+</ul>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<h3 id="query-hints-use-sparingly">Query hints — use sparingly</h3>
+<p>Overrides the optimizer. Examples include <code>FORCESEEK</code>, <code>OPTION (RECOMPILE)</code>, and <code>MAXDOP</code>.</p>
+<h3 id="statistics-column-and-index-stats">Statistics — column and index stats</h3>
+<p>Crucial for cardinality estimates.</p>
+<p><strong>Query:</strong></p>
+<pre><code>UPDATE STATISTICS dbo.Orders WITH FULLSCAN; -- SQL Server
+ANALYZE VERBOSE public.orders; -- PostgreSQL</code></pre>
+<h3 id="index-maintenance-rebuild-vs-reorganize">Index Maintenance — Rebuild vs Reorganize</h3>
+<ul>
+<li><strong>Reorganize:</strong> (&lt; 30% fragmentation) Online operation, defragments leaf level of indexes.</li>
+<li><strong>Rebuild:</strong> (&gt; 30% fragmentation) Can be offline or online (Enterprise), drops and recreates the index entirely.</li>
+</ul>
+<p><strong>Query:</strong></p>
+<pre><code>ALTER INDEX IX_Orders_Date ON dbo.Orders REORGANIZE;
+ALTER INDEX IX_Orders_Date ON dbo.Orders REBUILD WITH (ONLINE = ON);</code></pre>
+<h3 id="partitioning-range-list-hash">Partitioning — range, list, hash</h3>
+<p>Splits large tables horizontally to improve maintenance and pruning.</p>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>CREATE PARTITION FUNCTION pf_OrderDate (DATE) AS RANGE RIGHT FOR VALUES ('2024-01-01','2025-01-01');
+CREATE PARTITION SCHEME ps_Orders AS PARTITION pf_OrderDate ALL TO ([PRIMARY]);</code></pre>
+<h3 id="query-store-sql-server">Query Store (SQL Server)</h3>
+<p>Captures query texts, plans, and runtime stats over time for regression analysis.</p>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="advanced-joins-set-patterns">Advanced Joins &amp; Set Patterns</h2>
+<h3 id="lateral-postgresql-apply-sql-server">LATERAL (PostgreSQL) / APPLY (SQL Server)</h3>
+<p>Allows subqueries to reference columns from preceding tables.</p>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>SELECT o.OrderID, x.TopLineTotal
+FROM dbo.Orders o
+CROSS APPLY (
+  SELECT TOP 1 l.LineTotal AS TopLineTotal
+  FROM dbo.OrderLines l WHERE l.OrderID = o.OrderID ORDER BY l.LineTotal DESC
+) x;</code></pre>
+<h3 id="anti-join-semi-join-patterns">Anti-join / Semi-join patterns</h3>
+<p><strong>Anti-join (NOT EXISTS):</strong></p>
+<pre><code>SELECT c.CustomerID FROM dbo.Customers c
+WHERE NOT EXISTS (SELECT 1 FROM dbo.Orders o WHERE o.CustomerID = c.CustomerID);</code></pre>
+<p><strong>Semi-join (EXISTS):</strong></p>
+<pre><code>SELECT c.CustomerID FROM dbo.Customers c
+WHERE EXISTS (SELECT 1 FROM dbo.Orders o WHERE o.CustomerID = c.CustomerID);</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="advanced-data-types-security">Advanced Data Types &amp; Security</h2>
+<h3 id="arrays-hstore-jsonb-postgresql">Arrays, HSTORE, JSONB (PostgreSQL)</h3>
+<p><strong>JSONB Query:</strong></p>
+<pre><code>SELECT id FROM events WHERE meta @&gt; '{&quot;type&quot;:&quot;click&quot;,&quot;source&quot;:&quot;web&quot;}';</code></pre>
+<h3 id="spatial-types-geometry-geography">Spatial types — GEOMETRY/GEOGRAPHY</h3>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>SELECT Id, Name FROM Places
+WHERE Loc.STDistance(geography::Point(37.819, -122.478, 4326)) &lt;= 5000;</code></pre>
+<h3 id="user-defined-types-udt-enum">User-defined types (UDT) &amp; ENUM</h3>
+<p><strong>ENUM Query (PostgreSQL):</strong></p>
+<pre><code>CREATE TYPE order_status AS ENUM ('new','processing','shipped','cancelled');</code></pre>
+<h3 id="advanced-security-ddm-always-encrypted">Advanced Security (DDM, Always Encrypted)</h3>
+<ul>
+<li><strong>Dynamic Data Masking (DDM):</strong> Limits sensitive data exposure by masking it in the result set for non-privileged users.</li>
+<li><strong>Always Encrypted:</strong> Data is encrypted at the client-side; SQL Server never see the plaintext values, protecting against high-privileged but unauthorized access (like DBAs).</li>
+</ul>
+<p><strong>Query (DDM Example):</strong></p>
+<pre><code>ALTER TABLE Users
+ALTER COLUMN Email ADD MASKED WITH (FUNCTION = 'email()');</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="sequences-identity">Sequences &amp; Identity</h2>
+<ul>
+<li><strong>SQL Server:</strong> <code>IDENTITY(1,1)</code> or <code>CREATE SEQUENCE</code>.</li>
+<li><strong>PostgreSQL:</strong> <code>SERIAL</code> or <code>GENERATED ALWAYS AS IDENTITY</code>.</li>
+<li><strong>MySQL:</strong> <code>AUTO_INCREMENT</code>.</li>
+</ul>
+<hr />
+<h2 id="data-import-export">Data Import/Export</h2>
+<ul>
+<li><strong>SQL Server:</strong> <code>BULK INSERT</code>, <code>bcp</code> utility.</li>
+<li><strong>PostgreSQL:</strong> <code>COPY</code> command.</li>
+<li><strong>MySQL:</strong> <code>LOAD DATA INFILE</code>.</li>
+</ul>
+<hr />
+<h2 id="security-permissions">Security &amp; Permissions</h2>
+<ul>
+<li><strong>RBAC:</strong> <code>GRANT</code>, <code>REVOKE</code>, <code>DENY</code>.</li>
+<li><strong>Row-Level Security (RLS):</strong> Filter rows based on user context.</li>
+<li><strong>Audit:</strong> Track sensitive changes using triggers or built-in audit features.</li>
+</ul>
+<hr />
+<h2 id="backup-recovery">Backup &amp; Recovery</h2>
+<ul>
+<li><strong>SQL Server:</strong> <code>BACKUP DATABASE</code>, recovery models (Simple, Full, Bulk-Logged).</li>
+<li><strong>PostgreSQL:</strong> <code>pg_dump</code>, <code>pg_restore</code>.</li>
+<li><strong>MySQL:</strong> <code>mysqldump</code>.</li>
+</ul>
+<hr />
+<h2 id="monitoring-maintenance">Monitoring &amp; Maintenance</h2>
+<ul>
+<li><strong>System Views:</strong> <code>information_schema</code>, <code>sys.*</code>, <code>pg_catalog</code>.</li>
+<li><strong>Index Maintenance:</strong> Rebuild (offline/online) or Reorganize based on fragmentation.</li>
+<li><strong>Vacuum (PostgreSQL):</strong> Reclamation of storage from deleted/updated rows.</li>
+</ul>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p></article>
+        <div class="pager">
+          <span></span>
+          <a href="../basic-sql-readme/index.html">Basic SQL — CRUD and Core Queries →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>SQL Query Lab is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Advanced SQL — Optimization, Analytics, and Administration","track":"Advanced SQL","text":"# Advanced SQL — Optimization, Analytics, and Administration This section covers deep-dive SQL topics including Window Functions, Query Optimization, Execution Plans, Dynamic SQL, ","url":"./index.html"},{"title":"Basic SQL — CRUD and Core Queries","track":"Basic SQL","text":"# Basic SQL — CRUD and Core Queries This section covers foundational SQL concepts including Data Definition Language (DDL), Data Manipulation Language (DML), basic filtering, sorti","url":"../basic-sql-readme/index.html"},{"title":"Intermediate SQL — Advanced Queries and Objects","track":"Intermediate SQL","text":"# Intermediate SQL — Advanced Queries and Objects This section covers more advanced SQL concepts including various types of Joins, Set Operations, Subqueries, Views, Stored Procedu","url":"../intermediate-sql-readme/index.html"},{"title":"SQL Interview Questions & Query Laboratory","track":"Overview","text":"# SQL Interview Questions & Query Laboratory Welcome to the SQL Interview Questions repository. This guide covers query writing from basic CRUD through joins, window functions, and","url":"../readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

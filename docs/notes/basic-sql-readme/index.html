@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Basic SQL — CRUD and Core Queries" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Basic SQL — CRUD and Core Queries — SQL Query Lab</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">SQL Query Lab</span>
+          <span class="brand-tagline">CRUD · Joins · Windows</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/advanced-sql/index.html" title="Advanced SQL">T1</a></li><li><a class="nav-link active" href="../../tracks/basic-sql/index.html" title="Basic SQL">T2</a></li><li><a class="nav-link" href="../../tracks/intermediate-sql/index.html" title="Intermediate SQL">T3</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T4</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/advanced-sql/index.html">Advanced SQL</a></li><li><a class="mobile-nav-link active" href="../../tracks/basic-sql/index.html">Basic SQL</a></li><li><a class="mobile-nav-link" href="../../tracks/intermediate-sql/index.html">Intermediate SQL</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/basic-sql/index.html">Basic SQL</a> / <span>Basic SQL — CRUD and Core Queries</span></p>
+        <article class="prose"><h1 id="basic-sql-crud-and-core-queries">Basic SQL — CRUD and Core Queries</h1>
+<p>This section covers foundational SQL concepts including Data Definition Language (DDL), Data Manipulation Language (DML), basic filtering, sorting, and aggregate functions.</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#data-definition-language-ddl">Data Definition Language (DDL)</a></li>
+</ol>
+<ul>
+<li><a href="#create--database-table-schema">CREATE — database, table, schema</a></li>
+<li><a href="#alter--add-drop-modify-columns-and-constraints">ALTER — add, drop, modify columns and constraints</a></li>
+<li><a href="#drop--remove-database-objects">DROP — remove database objects</a></li>
+<li><a href="#truncate--fast-delete-all-rows">TRUNCATE — fast delete all rows</a></li>
+<li><a href="#rename--rename-objects">RENAME — rename objects</a></li>
+</ul>
+<ol>
+<li><a href="#data-manipulation-language-dml">Data Manipulation Language (DML)</a></li>
+</ol>
+<ul>
+<li><a href="#insert--single-multi-row-insertselect">INSERT — single, multi-row, INSERT...SELECT</a></li>
+<li><a href="#select--basic-query-structure">SELECT — basic query structure</a></li>
+<li><a href="#update--conditional-updates">UPDATE — conditional updates</a></li>
+<li><a href="#delete--remove-rows">DELETE — remove rows</a></li>
+<li><a href="#mergeupsert--insert-or-update">MERGE/UPSERT — insert or update</a></li>
+</ul>
+<ol>
+<li><a href="#basic-select">Basic SELECT</a></li>
+</ol>
+<ul>
+<li><a href="#select-list--expressions-and-aliases">SELECT list — expressions and aliases</a></li>
+<li><a href="#from--table-and-aliases">FROM — table and aliases</a></li>
+<li><a href="#where--filtering-rows">WHERE — filtering rows</a></li>
+<li><a href="#comparison-operators--v---">Comparison operators (=, &lt;&gt;, &lt;, &gt;, &lt;=, &gt;=)</a></li>
+<li><a href="#logical-operators-and-or-not">Logical operators (AND, OR, NOT)</a></li>
+<li><a href="#in-and-between">IN and BETWEEN</a></li>
+<li><a href="#like--pattern-matching">LIKE — pattern matching</a></li>
+<li><a href="#is-null--is-not-null">IS NULL / IS NOT NULL</a></li>
+<li><a href="#distinct--remove-duplicates">DISTINCT — remove duplicates</a></li>
+<li><a href="#order-by--sorting">ORDER BY — sorting</a></li>
+<li><a href="#pagination--offsetfetch-and-keyset">Pagination — OFFSET/FETCH and keyset</a></li>
+</ul>
+<ol>
+<li><a href="#aggregate-functions">Aggregate Functions</a></li>
+</ol>
+<ul>
+<li><a href="#count-sum-avg-min-max">COUNT, SUM, AVG, MIN, MAX</a></li>
+<li><a href="#group-by--grouping-rows">GROUP BY — grouping rows</a></li>
+<li><a href="#having--filter-groups">HAVING — filter groups</a></li>
+<li><a href="#where-vs-having--common-interview-question">WHERE vs HAVING — common interview question</a></li>
+</ul>
+<ol>
+<li><a href="#string-functions">String Functions</a></li>
+</ol>
+<ul>
+<li><a href="#concat-substring-len-upperlower-trim-replace-charindex">CONCAT, SUBSTRING, LEN, UPPER/LOWER, TRIM, REPLACE, CHARINDEX</a></li>
+</ul>
+<ol>
+<li><a href="#date-time-functions">Date/Time Functions</a></li>
+</ol>
+<ul>
+<li><a href="#date-time-functions">GETUTCDATE, SYSUTCDATETIME, DATEADD, DATEDIFF, DATEPART, CONVERT/CAST</a></li>
+</ul>
+<ol>
+<li><a href="#numeric-functions">Numeric Functions</a></li>
+</ol>
+<ul>
+<li><a href="#numeric-functions">ROUND, CEILING, FLOOR, ABS, POWER, SQRT, %</a></li>
+</ul>
+<ol>
+<li><a href="#conditional-logic">Conditional Logic</a></li>
+</ol>
+<ul>
+<li><a href="#conditional-logic">CASE — simple and searched</a></li>
+<li><a href="#conditional-logic">COALESCE, NULLIF, ISNULL, IIF</a></li>
+</ul>
+<ol>
+<li><a href="#sql-constraints">SQL Constraints</a></li>
+</ol>
+<ul>
+<li><a href="#pk-fk-unique-check-default">PK, FK, UNIQUE, CHECK, DEFAULT</a></li>
+</ul>
+<ol>
+<li><a href="#basic-transactions">Basic Transactions</a></li>
+</ol>
+<ul>
+<li><a href="#begin-commit-rollback">BEGIN, COMMIT, ROLLBACK</a></li>
+</ul>
+<ol>
+<li><a href="#data-types-overview">Data Types Overview</a></li>
+</ol>
+<ul>
+<li><a href="#numeric-string-date-time">Numeric, String, Date/Time</a></li>
+</ul>
+<ol>
+<li><a href="#null-logic--comparisons">NULL Logic &amp; Comparisons</a></li>
+</ol>
+<ul>
+<li><a href="#is-null-vs--null">IS NULL vs = NULL</a></li>
+</ul>
+<hr />
+<h2 id="data-definition-language-ddl">Data Definition Language (DDL)</h2>
+<h3 id="create-database-table-schema">CREATE — database, table, schema</h3>
+<p>Define new objects with columns, data types, and constraints.</p>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>CREATE SCHEMA reporting;
+CREATE TABLE reporting.Users (
+  UserID BIGINT IDENTITY(1,1) PRIMARY KEY,
+  Email NVARCHAR(320) NOT NULL UNIQUE,
+  CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Users_Created DEFAULT SYSUTCDATETIME()
+);</code></pre>
+<h3 id="alter-add-drop-modify-columns-and-constraints">ALTER — add, drop, modify columns and constraints</h3>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>ALTER TABLE reporting.Users ADD IsActive BIT NOT NULL CONSTRAINT DF_Users_IsActive DEFAULT 1;</code></pre>
+<h3 id="drop-remove-database-objects">DROP — remove database objects</h3>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>DROP TABLE IF EXISTS reporting.Users;</code></pre>
+<h3 id="truncate-fast-delete-all-rows">TRUNCATE — fast delete all rows</h3>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>TRUNCATE TABLE staging.Events;</code></pre>
+<h3 id="rename-rename-objects">RENAME — rename objects</h3>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>EXEC sp_rename 'reporting.Users.Email', 'EmailAddress', 'COLUMN';</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="data-manipulation-language-dml">Data Manipulation Language (DML)</h2>
+<h3 id="insert-single-multi-row-insert-select">INSERT — single, multi-row, INSERT...SELECT</h3>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>INSERT INTO reporting.Users (Email) VALUES ('a@ex.com');
+INSERT INTO reporting.Users (Email) VALUES ('b@ex.com'), ('c@ex.com');
+INSERT INTO reporting.ActiveUsers (UserID, Email)
+SELECT UserID, Email FROM reporting.Users WHERE IsActive = 1;</code></pre>
+<h3 id="select-basic-query-structure">SELECT — basic query structure</h3>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>SELECT UserID, Email AS Address
+FROM reporting.Users
+WHERE IsActive = 1
+ORDER BY CreatedAt DESC
+OFFSET 0 ROWS FETCH NEXT 10 ROWS ONLY;</code></pre>
+<h3 id="update-conditional-updates">UPDATE — conditional updates</h3>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>UPDATE reporting.Users
+SET IsActive = 0
+WHERE DATEDIFF(day, CreatedAt, SYSUTCDATETIME()) &gt; 365;</code></pre>
+<h3 id="delete-remove-rows">DELETE — remove rows</h3>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>DELETE FROM reporting.Users WHERE IsActive = 0;</code></pre>
+<h3 id="merge-upsert-insert-or-update">MERGE/UPSERT — insert or update</h3>
+<p><strong>Query (SQL Server):</strong></p>
+<pre><code>MERGE reporting.Users AS t
+USING (SELECT 'a@ex.com' AS Email, 1 AS IsActive) s
+ON t.Email = s.Email
+WHEN MATCHED THEN UPDATE SET IsActive = s.IsActive
+WHEN NOT MATCHED THEN INSERT (Email, IsActive) VALUES (s.Email, s.IsActive);</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="basic-select">Basic SELECT</h2>
+<h3 id="select-list-expressions-and-aliases">SELECT list — expressions and aliases</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT UserID, UPPER(Email) AS EmailUpper, CAST(CreatedAt AS date) AS CreatedDate
+FROM reporting.Users;</code></pre>
+<h3 id="from-table-and-aliases">FROM — table and aliases</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT u.UserID, u.Email FROM reporting.Users AS u;</code></pre>
+<h3 id="where-filtering-rows">WHERE — filtering rows</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT * FROM reporting.Users WHERE Email LIKE 'a%';</code></pre>
+<h3 id="comparison-operators">Comparison operators (=, &lt;&gt;, &lt;, &gt;, &lt;=, &gt;=)</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT * FROM Sales WHERE TotalAmount &gt;= 100 AND TotalAmount &lt; 500;</code></pre>
+<h3 id="logical-operators-and-or-not">Logical operators (AND, OR, NOT)</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT * FROM Users WHERE IsActive = 1 AND NOT IsBanned = 1;</code></pre>
+<h3 id="in-and-between">IN and BETWEEN</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT * FROM Products WHERE Category IN ('Books','Games');
+SELECT * FROM Invoices WHERE InvoiceDate BETWEEN '2025-01-01' AND '2025-12-31';</code></pre>
+<h3 id="like-pattern-matching">LIKE — pattern matching</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT * FROM Users WHERE Email LIKE '%@example.com'; -- Ends with
+SELECT * FROM Users WHERE Email LIKE 'Admin%';        -- Starts with
+SELECT * FROM Users WHERE Email LIKE '%support%';     -- Contains
+SELECT * FROM Users WHERE Name LIKE 'J_n';            -- _ matches single character (e.g., Jon, Jan)
+SELECT * FROM Users WHERE Name LIKE '[ABC]%';        -- Starts with A, B, or C
+SELECT * FROM Users WHERE Name LIKE '[A-M]%';        -- Starts with range A to M
+SELECT * FROM Users WHERE Name LIKE '[^A]%';         -- Does NOT start with A</code></pre>
+<h3 id="is-null-is-not-null">IS NULL / IS NOT NULL</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT * FROM Shipments WHERE DeliveredAt IS NULL;</code></pre>
+<h3 id="distinct-remove-duplicates">DISTINCT — remove duplicates</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT DISTINCT Country FROM Customers;</code></pre>
+<h3 id="order-by-sorting">ORDER BY — sorting</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT * FROM Users ORDER BY CreatedAt DESC, UserID ASC;</code></pre>
+<h3 id="pagination-offset-fetch-and-keyset">Pagination — OFFSET/FETCH and keyset</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT * FROM Users ORDER BY UserID OFFSET 40 ROWS FETCH NEXT 20 ROWS ONLY;
+-- Keyset
+SELECT TOP (20) * FROM Users WHERE UserID &gt; @LastId ORDER BY UserID;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="aggregate-functions">Aggregate Functions</h2>
+<h3 id="count-sum-avg-min-max">COUNT, SUM, AVG, MIN, MAX</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT COUNT(*) AS UsersTotal,
+       SUM(CASE WHEN IsActive = 1 THEN 1 ELSE 0 END) AS ActiveUsers
+FROM reporting.Users;</code></pre>
+<h3 id="group-by-grouping-rows">GROUP BY — grouping rows</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT CAST(CreatedAt AS date) AS CreatedDate, COUNT(*) AS NewUsers
+FROM reporting.Users
+GROUP BY CAST(CreatedAt AS date)
+ORDER BY CreatedDate;</code></pre>
+<h3 id="having-filter-groups">HAVING — filter groups</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT Country, COUNT(*) AS Cnt
+FROM Customers
+GROUP BY Country
+HAVING COUNT(*) &gt;= 100;</code></pre>
+<h3 id="where-vs-having-common-interview-question">WHERE vs HAVING — common interview question</h3>
+<ul>
+<li><strong>WHERE:</strong> Filters rows <strong>before</strong> any grouping occurs. Cannot use aggregate functions (like <code>SUM</code> or <code>COUNT</code>).</li>
+<li><strong>HAVING:</strong> Filters groups <strong>after</strong> <code>GROUP BY</code> has been applied. Used specifically with aggregate functions.</li>
+</ul>
+<p><strong>Example Comparison:</strong></p>
+<pre><code>-- Filter customers whose ID &gt; 10 (WHERE)
+-- AND then filter states with more than 5 such customers (HAVING)
+SELECT State, COUNT(*)
+FROM Customers
+WHERE CustomerID &gt; 10
+GROUP BY State
+HAVING COUNT(*) &gt; 5;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="string-functions">String Functions</h2>
+<h3 id="concat-substring-len-upper-lower-trim-replace-charindex">CONCAT, SUBSTRING, LEN, UPPER/LOWER, TRIM, REPLACE, CHARINDEX</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT CONCAT(FirstName,' ',LastName) AS FullName,
+       SUBSTRING(Email,1,5) AS Prefix,
+       LEN(Email) AS L,
+       TRIM(Name) AS Trimmed
+FROM People;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="date-time-functions">Date/Time Functions</h2>
+<h3 id="getutcdate-sysutcdatetime-dateadd-datediff-datepart-convert-cast">GETUTCDATE, SYSUTCDATETIME, DATEADD, DATEDIFF, DATEPART, CONVERT/CAST</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT DATEADD(day,7,SYSUTCDATETIME()) AS InAWeek,
+       DATEDIFF(day, CreatedAt, SYSUTCDATETIME()) AS AgeDays,
+       DATEPART(year, SYSUTCDATETIME()) AS Yr;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="numeric-functions">Numeric Functions</h2>
+<h3 id="round-ceiling-floor-abs-power-sqrt">ROUND, CEILING, FLOOR, ABS, POWER, SQRT, %</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT ROUND(12.345,2) AS R,
+       CEILING(4.1) AS C,
+       FLOOR(4.9) AS F,
+       ABS(-5) AS A,
+       POWER(2,8) AS P,
+       17 % 5 AS M;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="conditional-logic">Conditional Logic</h2>
+<h3 id="case-simple-and-searched">CASE — simple and searched</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT OrderID,
+       CASE WHEN TotalAmount &gt;= 1000 THEN 'VIP'
+            WHEN TotalAmount &gt;= 100 THEN 'Regular'
+            ELSE 'Small' END AS OrderBucket
+FROM Orders;</code></pre>
+<h3 id="coalesce-nullif-isnull-iif">COALESCE, NULLIF, ISNULL, IIF</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT COALESCE(Phone,'N/A') AS PhoneSafe,
+       NULLIF(Status,'Unknown') AS StatusClean,
+       IIF(IsActive=1,'Active','Inactive') AS StatusTxt
+FROM Customers;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="sql-constraints">SQL Constraints</h2>
+<h3 id="pk-fk-unique-check-default">PK, FK, UNIQUE, CHECK, DEFAULT</h3>
+<p>Constraints define rules for data in a table to ensure integrity.</p>
+<ul>
+<li><strong>PRIMARY KEY (PK):</strong> Uniquely identifies each row; cannot be NULL.</li>
+<li><strong>FOREIGN KEY (FK):</strong> Ensures referential integrity between tables.</li>
+<li><strong>UNIQUE:</strong> Ensures all values in a column are distinct.</li>
+<li><strong>CHECK:</strong> Ensures all values in a column satisfy a specific condition.</li>
+<li><strong>DEFAULT:</strong> Provides a default value if none is specified.</li>
+</ul>
+<p><strong>Query Example:</strong></p>
+<pre><code>CREATE TABLE Products (
+    ProductID INT PRIMARY KEY,
+    SKU NVARCHAR(50) UNIQUE,
+    Price DECIMAL(18,2) CHECK (Price &gt; 0),
+    CategoryID INT FOREIGN KEY REFERENCES Categories(CategoryID),
+    CreatedAt DATETIME DEFAULT GETUTCDATE()
+);</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="basic-transactions">Basic Transactions</h2>
+<h3 id="begin-commit-rollback">BEGIN, COMMIT, ROLLBACK</h3>
+<p>Transactions ensure that a series of operations are treated as a single unit of work (ACID properties).</p>
+<ul>
+<li><strong>BEGIN TRANSACTION:</strong> Starts a new transaction.</li>
+<li><strong>COMMIT:</strong> Saves all changes made during the transaction permanently.</li>
+<li><strong>ROLLBACK:</strong> Undoes all changes if an error occurs.</li>
+</ul>
+<p><strong>Query Example:</strong></p>
+<pre><code>BEGIN TRANSACTION;
+  UPDATE Accounts SET Balance = Balance - 100 WHERE AccountID = 1;
+  UPDATE Accounts SET Balance = Balance + 100 WHERE AccountID = 2;
+  -- If both succeed:
+COMMIT;
+-- If any fail:
+-- ROLLBACK;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="data-types-overview">Data Types Overview</h2>
+<h3 id="numeric-string-date-time">Numeric, String, Date/Time</h3>
+<p>Commonly used data types in SQL Server:</p>
+<div class="table-wrap"><table><thead><tr><th>Category</th><th>Data Types</th><th>Usage</th></tr></thead><tbody>
+<tr><td><strong>Numeric</strong></td><td><code>INT</code>, <code>BIGINT</code>, <code>DECIMAL(p,s)</code>, <code>BIT</code></td><td>IDs, counts, money, flags</td></tr>
+<tr><td><strong>String</strong></td><td><code>CHAR(n)</code>, <code>VARCHAR(n)</code>, <code>NVARCHAR(n)</code>, <code>TEXT</code></td><td>Fixed vs variable length, Unicode support</td></tr>
+<tr><td><strong>Date/Time</strong></td><td><code>DATE</code>, <code>DATETIME2</code>, <code>TIME</code>, <code>DATETIMEOFFSET</code></td><td>Calendar dates, timestamps with precision</td></tr>
+<tr><td><strong>Other</strong></td><td><code>UNIQUEIDENTIFIER</code>, <code>VARBINARY</code></td><td>GUIDs, file data</td></tr>
+</tbody></table></div>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="null-logic-comparisons">NULL Logic &amp; Comparisons</h2>
+<h3 id="is-null-vs-null">IS NULL vs = NULL</h3>
+<p>In SQL, <code>NULL</code> represents an &quot;unknown&quot; value. Standard comparison operators (<code>=</code>, <code>&lt;&gt;</code>) do not work with <code>NULL</code> because <code>NULL = NULL</code> results in <code>UNKNOWN</code>, not <code>TRUE</code>.</p>
+<p><strong>Always use <code>IS NULL</code> or <code>IS NOT NULL</code>.</strong></p>
+<p><strong>Query Example:</strong></p>
+<pre><code>-- WRONG: Results in no rows even if there are NULLs
+SELECT * FROM Users WHERE DeletedAt = NULL;
+
+-- CORRECT:
+SELECT * FROM Users WHERE DeletedAt IS NULL;
+
+-- Using COALESCE to handle NULLs:
+SELECT UserID, COALESCE(MiddleName, '') AS MiddleNameClean FROM Users;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p></article>
+        <div class="pager">
+          <a href="../advanced-sql-readme/index.html">← Advanced SQL — Optimization, Analytics, and Administration</a>
+          <a href="../intermediate-sql-readme/index.html">Intermediate SQL — Advanced Queries and Objects →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>SQL Query Lab is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Advanced SQL — Optimization, Analytics, and Administration","track":"Advanced SQL","text":"# Advanced SQL — Optimization, Analytics, and Administration This section covers deep-dive SQL topics including Window Functions, Query Optimization, Execution Plans, Dynamic SQL, ","url":"../advanced-sql-readme/index.html"},{"title":"Basic SQL — CRUD and Core Queries","track":"Basic SQL","text":"# Basic SQL — CRUD and Core Queries This section covers foundational SQL concepts including Data Definition Language (DDL), Data Manipulation Language (DML), basic filtering, sorti","url":"./index.html"},{"title":"Intermediate SQL — Advanced Queries and Objects","track":"Intermediate SQL","text":"# Intermediate SQL — Advanced Queries and Objects This section covers more advanced SQL concepts including various types of Joins, Set Operations, Subqueries, Views, Stored Procedu","url":"../intermediate-sql-readme/index.html"},{"title":"SQL Interview Questions & Query Laboratory","track":"Overview","text":"# SQL Interview Questions & Query Laboratory Welcome to the SQL Interview Questions repository. This guide covers query writing from basic CRUD through joins, window functions, and","url":"../readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

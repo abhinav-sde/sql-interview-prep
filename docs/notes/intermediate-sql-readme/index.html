@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Intermediate SQL — Advanced Queries and Objects" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Intermediate SQL — Advanced Queries and Objects — SQL Query Lab</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">SQL Query Lab</span>
+          <span class="brand-tagline">CRUD · Joins · Windows</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/advanced-sql/index.html" title="Advanced SQL">T1</a></li><li><a class="nav-link" href="../../tracks/basic-sql/index.html" title="Basic SQL">T2</a></li><li><a class="nav-link active" href="../../tracks/intermediate-sql/index.html" title="Intermediate SQL">T3</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T4</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/advanced-sql/index.html">Advanced SQL</a></li><li><a class="mobile-nav-link" href="../../tracks/basic-sql/index.html">Basic SQL</a></li><li><a class="mobile-nav-link active" href="../../tracks/intermediate-sql/index.html">Intermediate SQL</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/intermediate-sql/index.html">Intermediate SQL</a> / <span>Intermediate SQL — Advanced Queries and Objects</span></p>
+        <article class="prose"><h1 id="intermediate-sql-advanced-queries-and-objects">Intermediate SQL — Advanced Queries and Objects</h1>
+<p>This section covers more advanced SQL concepts including various types of Joins, Set Operations, Subqueries, Views, Stored Procedures, Functions, Triggers, and Cursors.</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#joins-sql-server">Joins (SQL Server)</a></li>
+</ol>
+<ul>
+<li><a href="#inner-join--matching-rows-only">INNER JOIN — matching rows only</a></li>
+<li><a href="#left-outer-join--keep-all-left-rows">LEFT (OUTER) JOIN — keep all left rows</a></li>
+<li><a href="#right-outer-join--keep-all-right-rows">RIGHT (OUTER) JOIN — keep all right rows</a></li>
+<li><a href="#full-outer-join--union-of-left-and-right">FULL (OUTER) JOIN — union of left and right</a></li>
+<li><a href="#cross-join--cartesian-product">CROSS JOIN — cartesian product</a></li>
+<li><a href="#self-join--relate-rows-within-a-table">SELF JOIN — relate rows within a table</a></li>
+<li><a href="#join-conditions--on">Join conditions — ON</a></li>
+<li><a href="#multiple-table-joins">Multiple table joins</a></li>
+<li><a href="#join-performance-tips">Join performance tips</a></li>
+</ul>
+<ol>
+<li><a href="#set-operations-sql-server">Set Operations (SQL Server)</a></li>
+</ol>
+<ul>
+<li><a href="#union--distinct-union">UNION — distinct union</a></li>
+<li><a href="#union-all--append-including-duplicates">UNION ALL — append including duplicates</a></li>
+<li><a href="#union-vs-union-all--behavior-and-performance">UNION vs UNION ALL — behavior and performance</a></li>
+<li><a href="#intersect--common-rows">INTERSECT — common rows</a></li>
+<li><a href="#except--rows-in-a-not-in-b">EXCEPT — rows in A not in B</a></li>
+</ul>
+<ol>
+<li><a href="#subqueries-sql-server">Subqueries (SQL Server)</a></li>
+</ol>
+<ul>
+<li><a href="#scalar-subquery--single-value-per-row">Scalar subquery — single value per row</a></li>
+<li><a href="#correlated-subquery--references-outer-row">Correlated subquery — references outer row</a></li>
+<li><a href="#in--not-in-with-subqueries">IN / NOT IN with subqueries</a></li>
+<li><a href="#in-vs-exists--common-interview-question">IN vs EXISTS — common interview question</a></li>
+<li><a href="#all--any--some">ALL / ANY / SOME</a></li>
+<li><a href="#derived-tables-subquery-in-from">Derived tables (subquery in FROM)</a></li>
+</ul>
+<ol>
+<li><a href="#views-sql-server">Views (SQL Server)</a></li>
+<li><a href="#stored-procedures-sql-server">Stored Procedures &amp; Functions</a></li>
+</ol>
+<ul>
+<li><a href="#stored-procedures-sql-server">Stored Procedures (usp)</a></li>
+<li><a href="#user-defined-functions-sql-server">User-Defined Functions (udf)</a></li>
+<li><a href="#sp-vs-udf--when-to-use-which">SP vs UDF — when to use which</a></li>
+</ul>
+<ol>
+<li><a href="#triggers-sql-server">Triggers (SQL Server)</a></li>
+<li><a href="#cursors-sql-server">Cursors (SQL Server)</a></li>
+<li><a href="#common-table-expressions-cte">Common Table Expressions (CTE)</a></li>
+<li><a href="#temporary-tables--table-variables-sql-server">Temporary Tables &amp; Table Variables</a></li>
+<li><a href="#temporal-tables--ctas">Temporal Tables &amp; CTAS</a></li>
+<li><a href="#pivot--unpivot">PIVOT / UNPIVOT</a></li>
+<li><a href="#apply-operators-sql-server">APPLY operators (SQL Server)</a></li>
+<li><a href="#transaction-isolation-levels">Transaction Isolation Levels</a></li>
+<li><a href="#index-basics-clustered-vs-non-clustered">Index Basics: Clustered vs Non-Clustered</a></li>
+</ol>
+<hr />
+<h2 id="joins-sql-server">Joins (SQL Server)</h2>
+<h3 id="inner-join-matching-rows-only">INNER JOIN — matching rows only</h3>
+<p>Return rows where the join predicate matches on both sides.</p>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT o.OrderID, c.CustomerName, o.OrderDate
+FROM dbo.Orders AS o
+INNER JOIN dbo.Customers AS c
+  ON c.CustomerID = o.CustomerID;</code></pre>
+<p><strong>Implementation Tip:</strong> Index both sides on join keys to enable seeks and proper join choices.</p>
+<h3 id="left-outer-join-keep-all-left-rows">LEFT (OUTER) JOIN — keep all left rows</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT c.CustomerID, c.CustomerName, o.OrderID
+FROM dbo.Customers AS c
+LEFT JOIN dbo.Orders AS o
+  ON o.CustomerID = c.CustomerID;</code></pre>
+<h3 id="right-outer-join-keep-all-right-rows">RIGHT (OUTER) JOIN — keep all right rows</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT c.CustomerID, c.CustomerName, o.OrderID
+FROM dbo.Customers AS c
+RIGHT JOIN dbo.Orders AS o
+  ON o.CustomerID = c.CustomerID;</code></pre>
+<h3 id="full-outer-join-union-of-left-and-right">FULL (OUTER) JOIN — union of left and right</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT a.KeyCol, a.ValA, b.ValB
+FROM dbo.A AS a
+FULL OUTER JOIN dbo.B AS b
+  ON b.KeyCol = a.KeyCol;</code></pre>
+<h3 id="cross-join-cartesian-product">CROSS JOIN — cartesian product</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT d.Date, p.ProductName
+FROM dbo.DimDate AS d
+CROSS JOIN dbo.Products AS p;</code></pre>
+<h3 id="self-join-relate-rows-within-a-table">SELF JOIN — relate rows within a table</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT e.EmployeeID, e.EmployeeName, m.EmployeeName AS ManagerName
+FROM dbo.Employees AS e
+LEFT JOIN dbo.Employees AS m
+  ON m.EmployeeID = e.ManagerID;</code></pre>
+<h3 id="join-conditions-on">Join conditions — ON</h3>
+<p>SQL Server requires <code>ON</code> with qualified columns. <code>USING</code> is not supported in T-SQL.</p>
+<h3 id="multiple-table-joins">Multiple table joins</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT o.OrderID, c.CustomerName, p.ProductName, l.Quantity
+FROM dbo.Orders o
+JOIN dbo.Customers c ON c.CustomerID = o.CustomerID
+JOIN dbo.OrderLines l ON l.OrderID = o.OrderID
+JOIN dbo.Products p ON p.ProductID = l.ProductID;</code></pre>
+<h3 id="join-performance-tips">Join performance tips</h3>
+<ul>
+<li>Match data types and collations on join keys.</li>
+<li>Add nonclustered indexes on foreign keys; <code>INCLUDE</code> selected columns to cover queries.</li>
+<li>Keep predicates sargable. Avoid wrapping indexed columns in functions.</li>
+</ul>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="set-operations-sql-server">Set Operations (SQL Server)</h2>
+<h3 id="union-distinct-union">UNION — distinct union</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT Email FROM dbo.Users_US
+UNION
+SELECT Email FROM dbo.Users_EU;</code></pre>
+<h3 id="union-all-append-including-duplicates">UNION ALL — append including duplicates</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT Email FROM dbo.Users_US
+UNION ALL
+SELECT Email FROM dbo.Users_EU;</code></pre>
+<h3 id="union-vs-union-all-behavior-and-performance">UNION vs UNION ALL — behavior and performance</h3>
+<ul>
+<li><strong>UNION:</strong> Merges result sets and performs a <strong>distinct</strong> operation to remove duplicates. This involves a sort/hash operation which can be expensive.</li>
+<li><strong>UNION ALL:</strong> Simply appends the result sets. No duplicate checking, thus significantly <strong>faster</strong>.</li>
+</ul>
+<p><strong>Interview Tip:</strong> Always prefer <code>UNION ALL</code> unless you explicitly need to filter out duplicate rows.</p>
+<h3 id="intersect-common-rows">INTERSECT — common rows</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT Email FROM dbo.Users_US
+INTERSECT
+SELECT Email FROM dbo.Users_EU;</code></pre>
+<h3 id="except-rows-in-a-not-in-b">EXCEPT — rows in A not in B</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT Email FROM dbo.Users_US
+EXCEPT
+SELECT Email FROM dbo.Users_EU;</code></pre>
+<p><strong>Note:</strong> Operand queries must project the same number of columns with compatible types.</p>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="subqueries-sql-server">Subqueries (SQL Server)</h2>
+<h3 id="scalar-subquery-single-value-per-row">Scalar subquery — single value per row</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT o.OrderID,
+       (SELECT SUM(l.LineTotal)
+        FROM dbo.OrderLines l
+        WHERE l.OrderID = o.OrderID) AS OrderTotal
+FROM dbo.Orders o;</code></pre>
+<h3 id="correlated-subquery-references-outer-row">Correlated subquery — references outer row</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT c.CustomerID, c.CustomerName
+FROM dbo.Customers c
+WHERE EXISTS (
+  SELECT 1 FROM dbo.Orders o
+  WHERE o.CustomerID = c.CustomerID
+    AND o.OrderDate &gt;= DATEADD(day, -30, SYSUTCDATETIME())
+);</code></pre>
+<h3 id="in-not-in-with-subqueries">IN / NOT IN with subqueries</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT *
+FROM dbo.Orders
+WHERE CustomerID IN (SELECT CustomerID FROM dbo.VIPCustomers);</code></pre>
+<p><strong>Implementation Tip:</strong> Prefer <code>NOT EXISTS</code> over <code>NOT IN</code> if the subquery can return <code>NULL</code>s.</p>
+<h3 id="in-vs-exists-common-interview-question">IN vs EXISTS — common interview question</h3>
+<ul>
+<li><strong>IN:</strong> Works well for small, static lists or when you need to compare a value against a set.</li>
+<li><strong>EXISTS:</strong> Usually more efficient for large datasets because it follows &quot;Short-circuit&quot; logic—it stops as soon as a match is found. </li>
+<li><strong>NULL Handling:</strong> <code>NOT IN</code> returns no results if the subquery contains a <code>NULL</code>. <code>NOT EXISTS</code> handles <code>NULL</code> values correctly.</li>
+</ul>
+<h3 id="all-any-some">ALL / ANY / SOME</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT *
+FROM dbo.Products
+WHERE Price &gt;= ALL (SELECT Price FROM dbo.Products WHERE CategoryID = 10);</code></pre>
+<h3 id="derived-tables-subquery-in-from">Derived tables (subquery in FROM)</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT d.CustomerID, d.OrderCount
+FROM (
+  SELECT CustomerID, COUNT(*) AS OrderCount
+  FROM dbo.Orders
+  GROUP BY CustomerID
+) AS d
+WHERE d.OrderCount &gt;= 5;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="views-sql-server">Views (SQL Server)</h2>
+<h3 id="create-view-virtual-table">CREATE VIEW — virtual table</h3>
+<p><strong>Query:</strong></p>
+<pre><code>CREATE OR ALTER VIEW dbo.v_RecentOrders
+AS
+SELECT o.OrderID, o.CustomerID, o.OrderDate, o.TotalAmount
+FROM dbo.Orders o
+WHERE o.OrderDate &gt;= DATEADD(day, -30, CAST(SYSUTCDATETIME() AS date));</code></pre>
+<h3 id="updatable-views-constraints">Updatable views — constraints</h3>
+<p>Single-base-table views without <code>DISTINCT</code>, aggregates, <code>GROUP BY</code>, <code>TOP</code>, <code>UNION</code> are typically updatable.</p>
+<h3 id="with-schemabinding-and-indexed-views">WITH SCHEMABINDING and indexed views</h3>
+<p><strong>Query:</strong></p>
+<pre><code>CREATE VIEW dbo.v_SalesByDay WITH SCHEMABINDING AS
+SELECT CAST(o.OrderDate AS date) AS SalesDate,
+       COUNT_BIG(*) AS Orders
+FROM dbo.Orders o
+GROUP BY CAST(o.OrderDate AS date);
+GO
+CREATE UNIQUE CLUSTERED INDEX IX_v_SalesByDay ON dbo.v_SalesByDay(SalesDate);</code></pre>
+<p><strong>Note:</strong> Requires two-part names, <code>COUNT_BIG</code> for aggregates, and specific SET options (<code>ANSI_NULLS</code>, <code>QUOTED_IDENTIFIER ON</code>, etc.).</p>
+<h3 id="with-check-option-enforce-view-predicate">WITH CHECK OPTION — enforce view predicate</h3>
+<p><strong>Query:</strong></p>
+<pre><code>CREATE OR ALTER VIEW dbo.v_ActiveUsers
+AS SELECT * FROM dbo.Users WHERE IsActive = 1
+WITH CHECK OPTION;</code></pre>
+<h3 id="alter-view-drop-view">ALTER VIEW / DROP VIEW</h3>
+<p><strong>Query:</strong></p>
+<pre><code>ALTER VIEW dbo.v_RecentOrders AS SELECT TOP 100 PERCENT * FROM dbo.Orders;
+DROP VIEW IF EXISTS dbo.v_RecentOrders;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="stored-procedures-functions">Stored Procedures &amp; Functions</h2>
+<h3 id="stored-procedures-usp-reusable-t-sql">Stored Procedures (usp) — reusable T‑SQL</h3>
+<p><strong>Query:</strong></p>
+<pre><code>CREATE OR ALTER PROCEDURE dbo.usp_GetCustomerOrders
+  @CustomerID INT,
+  @SinceDate  DATE = NULL
+AS
+BEGIN
+  SET NOCOUNT ON;
+  SELECT o.OrderID, o.OrderDate, o.TotalAmount
+  FROM dbo.Orders o
+  WHERE o.CustomerID = @CustomerID
+    AND (@SinceDate IS NULL OR o.OrderDate &gt;= @SinceDate)
+  ORDER BY o.OrderDate DESC;
+END;</code></pre>
+<h3 id="parameters-output-return-codes">Parameters, output, return codes</h3>
+<p><strong>Query:</strong></p>
+<pre><code>CREATE OR ALTER PROCEDURE dbo.usp_CountOrders
+  @CustomerID INT,
+  @Count INT OUTPUT
+AS
+BEGIN
+  SELECT @Count = COUNT(*) FROM dbo.Orders WHERE CustomerID = @CustomerID;
+  RETURN 0;
+END;</code></pre>
+<p><strong>Implementation Tip:</strong> Capture output with <code>EXEC dbo.usp_CountOrders @CustomerID=1, @Count=@c OUTPUT</code>.</p>
+<h3 id="try-catch-error-handling">TRY...CATCH error handling</h3>
+<p><strong>Query:</strong></p>
+<pre><code>BEGIN TRY
+  BEGIN TRAN;
+  -- work
+  COMMIT;
+END TRY
+BEGIN CATCH
+  IF XACT_STATE() &lt;&gt; 0 ROLLBACK;
+  THROW; -- rethrow
+END CATCH;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h3 id="user-defined-functions-udf">User-Defined Functions (udf)</h3>
+<h3 id="scalar-udf-returns-a-single-value">Scalar UDF — returns a single value</h3>
+<p><strong>Query:</strong></p>
+<pre><code>CREATE OR ALTER FUNCTION dbo.ufn_SafeDivide(@a DECIMAL(18,4), @b DECIMAL(18,4))
+RETURNS DECIMAL(18,4)
+AS
+BEGIN
+  RETURN CASE WHEN @b = 0 THEN NULL ELSE @a / @b END;
+END;</code></pre>
+<h3 id="inline-table-valued-function-itvf">Inline Table-Valued Function (iTVF)</h3>
+<p><strong>Query:</strong></p>
+<pre><code>CREATE OR ALTER FUNCTION dbo.ufn_OrdersSince(@since DATE)
+RETURNS TABLE
+AS RETURN (
+  SELECT OrderID, CustomerID, OrderDate
+  FROM dbo.Orders
+  WHERE OrderDate &gt;= @since
+);</code></pre>
+<p><strong>Implementation Tip:</strong> Prefer inline TVFs over multi-statement TVFs for performance.</p>
+<h3 id="sp-vs-udf-when-to-use-which">SP vs UDF — when to use which</h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Stored Procedure (SP)</th><th>User-Defined Function (UDF)</th></tr></thead><tbody>
+<tr><td><strong>Return Value</strong></td><td>Optional (Return codes / Result sets)</td><td>Mandatory (Scalar or Table)</td></tr>
+<tr><td><strong>Parameters</strong></td><td>Input and Output</td><td>Input only</td></tr>
+<tr><td><strong>DML Support</strong></td><td>Can perform <code>INSERT/UPDATE/DELETE</code></td><td>Mostly read-only (side-effects restricted)</td></tr>
+<tr><td><strong>Calling</strong></td><td><code>EXEC procedure_name</code></td><td>Can be used in <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code></td></tr>
+<tr><td><strong>Transactions</strong></td><td>Can manage transactions</td><td>Cannot manage transactions</td></tr>
+</tbody></table></div>
+<p><strong>Interview Tip:</strong> Use Functions for computations and data transformations within queries. Use Stored Procedures for business logic, complex workflows, and data modifications.</p>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="triggers-sql-server">Triggers (SQL Server)</h2>
+<h3 id="dml-triggers-after-for">DML triggers — AFTER/FOR</h3>
+<p><strong>Query:</strong></p>
+<pre><code>CREATE OR ALTER TRIGGER dbo.trg_Orders_Audit
+ON dbo.Orders
+AFTER INSERT, UPDATE, DELETE
+AS
+BEGIN
+  SET NOCOUNT ON;
+  INSERT INTO dbo.OrderAudit (OrderID, Action, ChangedAt)
+  SELECT ISNULL(i.OrderID, d.OrderID),
+             CASE WHEN i.OrderID IS NOT NULL AND d.OrderID IS NULL THEN 'INSERT'
+                  WHEN i.OrderID IS NOT NULL AND d.OrderID IS NOT NULL THEN 'UPDATE'
+                  ELSE 'DELETE' END,
+             SYSUTCDATETIME()
+  FROM inserted i
+  FULL OUTER JOIN deleted d ON d.OrderID = i.OrderID;
+END;</code></pre>
+<h3 id="instead-of-triggers-override-action-views">INSTEAD OF triggers — override action (views)</h3>
+<p><strong>Query:</strong></p>
+<pre><code>CREATE OR ALTER TRIGGER dbo.trg_vOrders_Insert
+ON dbo.v_RecentOrders
+INSTEAD OF INSERT
+AS
+BEGIN
+  INSERT INTO dbo.Orders (CustomerID, OrderDate, TotalAmount)
+  SELECT CustomerID, OrderDate, TotalAmount FROM inserted;
+END;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="cursors-sql-server">Cursors (SQL Server)</h2>
+<h3 id="declaration-and-fetch">Declaration and fetch</h3>
+<p><strong>Query:</strong></p>
+<pre><code>DECLARE cur CURSOR FAST_FORWARD FOR
+  SELECT OrderID FROM dbo.Orders WHERE OrderDate &gt;= DATEADD(day,-7,GETUTCDATE());
+OPEN cur;
+DECLARE @OrderID INT;
+FETCH NEXT FROM cur INTO @OrderID;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+  -- process @OrderID
+  FETCH NEXT FROM cur INTO @OrderID;
+END
+CLOSE cur; DEALLOCATE cur;</code></pre>
+<p><strong>Implementation Tip:</strong> Prefer set-based operations; use cursors sparingly.</p>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="common-table-expressions-cte">Common Table Expressions (CTE)</h2>
+<h3 id="with-syntax-and-scope">WITH syntax and scope</h3>
+<p><strong>Query:</strong></p>
+<pre><code>WITH Recent AS (
+  SELECT * FROM dbo.Orders WHERE OrderDate &gt;= DATEADD(day,-30, SYSUTCDATETIME())
+)
+SELECT * FROM Recent WHERE TotalAmount &gt; 100;</code></pre>
+<h3 id="recursive-cte-hierarchies">Recursive CTE — hierarchies</h3>
+<p><strong>Query:</strong></p>
+<pre><code>WITH EmpCTE AS (
+  SELECT EmployeeID, ManagerID, 0 AS lvl FROM dbo.Employees WHERE ManagerID IS NULL
+  UNION ALL
+  SELECT e.EmployeeID, e.ManagerID, c.lvl + 1
+  FROM dbo.Employees e
+  JOIN EmpCTE c ON c.EmployeeID = e.ManagerID
+)
+SELECT * FROM EmpCTE OPTION (MAXRECURSION 100);</code></pre>
+<p><strong>Implementation Tip:</strong> Use <code>OPTION (MAXRECURSION n)</code> to control recursion depth.</p>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="temporary-tables-table-variables">Temporary Tables &amp; Table Variables</h2>
+<h3 id="overview-when-to-use-temps-vs-cte-vs-tables">Overview — when to use temps vs CTE vs tables</h3>
+<p>Temporary structures persist beyond a single statement and can be indexed and referenced multiple times. </p>
+<ul>
+<li><strong>Prefer temp tables</strong> for large or re-used intermediates.</li>
+<li><strong>Prefer CTEs</strong> for readability when reuse is limited.</li>
+<li><strong>Table variables</strong> are lightweight but have limited statistics.</li>
+</ul>
+<p><strong>Scope:</strong></p>
+<ul>
+<li><code>#temp</code> and <code>@table</code> live for the current session. </li>
+<li><code>##temp</code> is global for the server until the last session drops it; avoid unless coordinating across sessions.</li>
+</ul>
+<p><strong>Transaction behavior:</strong> </p>
+<p>Temps participate in transactions; rollbacks undo changes. Creation is metadata-only and fast.</p>
+<h3 id="local-temp-tables-temp-features-and-indexing">Local temp tables #temp — features and indexing</h3>
+<p>Temp tables have statistics and can use parallel plans. Add indexes after load or pre-create and then insert depending on workload.</p>
+<p><strong>Query:</strong></p>
+<pre><code>CREATE TABLE #TopCustomers (
+  CustomerID INT PRIMARY KEY,
+  OrderTotal MONEY,
+  OrderCount INT
+);
+CREATE INDEX IX_TopCustomers_OrderTotal ON #TopCustomers(OrderTotal DESC);
+
+INSERT INTO #TopCustomers(CustomerID, OrderTotal, OrderCount)
+SELECT CustomerID, SUM(TotalAmount), COUNT(*)
+FROM dbo.Orders
+GROUP BY CustomerID;
+
+SELECT * FROM #TopCustomers WHERE OrderTotal &gt;= 10000;</code></pre>
+<h3 id="table-variables-table-pros-and-cons">Table variables @table — pros and cons</h3>
+<p>Memory-optimized metadata; fewer recompilations. Prior to SQL Server 2019, cardinality was often assumed as 1 row, hurting plans. In 2019+, in-row deferred compilation improves estimates but limitations remain.</p>
+<p><strong>Query:</strong></p>
+<pre><code>DECLARE @t TABLE (
+  CustomerID INT PRIMARY KEY,
+  OrderCount INT
+);
+INSERT INTO @t SELECT CustomerID, COUNT(*) FROM dbo.Orders GROUP BY CustomerID;
+SELECT * FROM @t WHERE OrderCount &gt;= 10;</code></pre>
+<p><strong>Implementation Tip:</strong> Use for small, short-lived sets. Avoid complex indexing; cannot create nonclustered indexes after declaration.</p>
+<h3 id="global-temp-tables-temp-coordination-use-only">Global temp tables ##temp — coordination use only</h3>
+<p>Visible to all sessions; suffix a random token to avoid name collisions. Clean up when done.</p>
+<p><strong>Query:</strong></p>
+<pre><code>CREATE TABLE ##BatchIds_9F2C1 (BatchID INT PRIMARY KEY);</code></pre>
+<h3 id="temp-table-performance-patterns">Temp table performance patterns</h3>
+<ul>
+<li>Pre-size columns narrowly; avoid <code>SELECT *</code> into temps from huge sources without filters.</li>
+<li>Create indexes only when predicates or joins need them; drop when done to save tempdb I/O.</li>
+<li>Use <code>SELECT INTO #t (...)</code> as a fast path to create and load, then add indexes.</li>
+<li>Monitor tempdb contention; consider multiple data files if needed.</li>
+</ul>
+<h3 id="compare-temp-vs-table">Compare: #temp vs @table</h3>
+<ul>
+<li><strong>#temp:</strong> statistics, flexible indexing, better for medium/large sets, can be modified repeatedly.</li>
+<li><strong>@table:</strong> limited stats pre-2019, good for small sets, simpler lifetime and scope.</li>
+</ul>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="temporal-tables-ctas">Temporal Tables &amp; CTAS</h2>
+<h3 id="ctas-create-table-as-select-cross-engine-note">CTAS (CREATE TABLE AS SELECT) — cross-engine note</h3>
+<p>SQL Server equivalent is <code>SELECT INTO</code>. PostgreSQL/MySQL support CTAS directly.</p>
+<p><strong>Query (PostgreSQL reference):</strong></p>
+<pre><code>-- PostgreSQL
+CREATE TABLE staging.big_orders AS
+SELECT * FROM orders WHERE total_amount &gt;= 1000;</code></pre>
+<p><strong>Query (SQL Server equivalent):</strong></p>
+<pre><code>SELECT o.CustomerID, o.OrderID, o.TotalAmount
+INTO #RecentLarge
+FROM dbo.Orders o
+WHERE o.OrderDate &gt;= DATEADD(day,-30, SYSUTCDATETIME())
+  AND o.TotalAmount &gt;= 1000;
+
+CREATE INDEX IX_RecentLarge_Customer ON #RecentLarge(CustomerID);</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h3 id="temporal-tables-system-versioned">Temporal Tables (system-versioned)</h3>
+<p>Automatically keeps history of row versions. Two tables: current (system-versioned) and history. Engine manages validity period columns.</p>
+<p><strong>Query (Create Temporal):</strong></p>
+<pre><code>CREATE TABLE dbo.CustomersTemporal (
+  CustomerID INT PRIMARY KEY,
+  Email NVARCHAR(320) NOT NULL,
+  ValidFrom DATETIME2 GENERATED ALWAYS AS ROW START,
+  ValidTo   DATETIME2 GENERATED ALWAYS AS ROW END,
+  PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)
+) WITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.CustomersTemporalHistory));</code></pre>
+<p><strong>Query (AS OF Query):</strong></p>
+<pre><code>SELECT * FROM dbo.CustomersTemporal
+FOR SYSTEM_TIME AS OF '2025-01-01T00:00:00Z'
+WHERE CustomerID = 42;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="pivot-unpivot">PIVOT / UNPIVOT</h2>
+<h3 id="pivot-rows-to-columns">PIVOT — rows to columns</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT * FROM (
+  SELECT ProductName, DATENAME(month, OrderDate) AS [Month], Quantity
+  FROM dbo.Sales
+) src
+PIVOT (SUM(Quantity) FOR [Month] IN ([Jan],[Feb],[Mar],[Apr],[May],[Jun],[Jul],[Aug],[Sep],[Oct],[Nov],[Dec])) AS p;</code></pre>
+<h3 id="unpivot-columns-to-rows">UNPIVOT — columns to rows</h3>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT ProductName, [Month], Qty
+FROM dbo.SalesByMonth
+UNPIVOT (Qty FOR [Month] IN ([Jan],[Feb],[Mar])) AS u;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="apply-operators-sql-server">APPLY operators (SQL Server)</h2>
+<h3 id="cross-apply-outer-apply">CROSS APPLY / OUTER APPLY</h3>
+<p>Join each row to the result of a table-valued function or derived table expression.</p>
+<p><strong>Query:</strong></p>
+<pre><code>SELECT o.OrderID, x.TopLineTotal
+FROM dbo.Orders o
+CROSS APPLY (
+  SELECT TOP 1 l.LineTotal AS TopLineTotal
+  FROM dbo.OrderLines l WHERE l.OrderID = o.OrderID ORDER BY l.LineTotal DESC
+) x;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="transaction-isolation-levels">Transaction Isolation Levels</h2>
+<p>Isolation levels define how one transaction is isolated from concurrent changes made by other transactions.</p>
+<ul>
+<li><strong>READ UNCOMMITTED:</strong> Lowest level; allows &quot;dirty reads&quot; (reading uncommitted data).</li>
+<li><strong>READ COMMITTED:</strong> (Default in SQL Server) Prevents dirty reads; allows &quot;non-repeatable reads&quot;.</li>
+<li><strong>REPEATABLE READ:</strong> Prevents dirty and non-repeatable reads; allows &quot;phantom reads&quot;.</li>
+<li><strong>SERIALIZABLE:</strong> Highest level; prevents phantoms by locking the entire range.</li>
+<li><strong>SNAPSHOT:</strong> Uses row versioning instead of locks for concurrency.</li>
+</ul>
+<p><strong>Query Example:</strong></p>
+<pre><code>SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+BEGIN TRAN;
+  -- queries
+COMMIT;</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p>
+<hr />
+<h2 id="index-basics-clustered-vs-non-clustered">Index Basics: Clustered vs Non-Clustered</h2>
+<h3 id="clustered-index">Clustered Index</h3>
+<ul>
+<li>Determines the <strong>physical order</strong> of data in the table.</li>
+<li>A table can have only <strong>one</strong> clustered index (usually on the Primary Key).</li>
+<li>The leaf level of the index <strong>is</strong> the actual data.</li>
+</ul>
+<h3 id="non-clustered-index">Non-Clustered Index</h3>
+<ul>
+<li>A separate structure from the data rows.</li>
+<li>Contains pointers (row locators) to the actual data.</li>
+<li>A table can have <strong>multiple</strong> non-clustered indexes.</li>
+<li>Great for covering specific queries without re-sorting the whole table.</li>
+</ul>
+<p><strong>Query example:</strong></p>
+<pre><code>-- Clustered index is created automatically on PK
+-- Creating a Non-Clustered index for fast lookup
+CREATE NONCLUSTERED INDEX IX_Customers_Email ON dbo.Customers(Email);</code></pre>
+<p><a href="#table-of-contents">⬆ Back to Top</a></p></article>
+        <div class="pager">
+          <a href="../basic-sql-readme/index.html">← Basic SQL — CRUD and Core Queries</a>
+          <a href="../readme/index.html">SQL Interview Questions &amp; Query Laboratory →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>SQL Query Lab is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Advanced SQL — Optimization, Analytics, and Administration","track":"Advanced SQL","text":"# Advanced SQL — Optimization, Analytics, and Administration This section covers deep-dive SQL topics including Window Functions, Query Optimization, Execution Plans, Dynamic SQL, ","url":"../advanced-sql-readme/index.html"},{"title":"Basic SQL — CRUD and Core Queries","track":"Basic SQL","text":"# Basic SQL — CRUD and Core Queries This section covers foundational SQL concepts including Data Definition Language (DDL), Data Manipulation Language (DML), basic filtering, sorti","url":"../basic-sql-readme/index.html"},{"title":"Intermediate SQL — Advanced Queries and Objects","track":"Intermediate SQL","text":"# Intermediate SQL — Advanced Queries and Objects This section covers more advanced SQL concepts including various types of Joins, Set Operations, Subqueries, Views, Stored Procedu","url":"./index.html"},{"title":"SQL Interview Questions & Query Laboratory","track":"Overview","text":"# SQL Interview Questions & Query Laboratory Welcome to the SQL Interview Questions repository. This guide covers query writing from basic CRUD through joins, window functions, and","url":"../readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
